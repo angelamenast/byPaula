@@ -1,0 +1,18 @@
+---
+/** Átomo: rótulo editorial "Capítulo 01 — Nosotras". */
+interface Props { n: string; label: string; light?: boolean }
+const { n, label, light = false } = Astro.props;
+---
+<p class:list={['chapter', { 'chapter--light': light }]}>
+  <span class="chapter__dot" aria-hidden="true" data-n={n}></span>
+  <span class="chapter__label">{label}</span>
+</p>
+<style>
+  .chapter {
+    display: inline-flex; align-items: center; gap: var(--s-3);
+    font-size: var(--fs-sm); font-weight: 500; letter-spacing: .02em; text-transform: lowercase;
+    color: var(--c-wine);
+  }
+  .chapter__dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; opacity: .5; }
+  .chapter--light { color: var(--c-butter); }
+</style>

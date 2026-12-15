@@ -1,0 +1,18 @@
+---
+/** Molécula: rótulo de capítulo + título + bajada. */
+import ChapterLabel from '@atoms/ChapterLabel.astro';
+import DisplayTitle from '@atoms/DisplayTitle.astro';
+interface Props { n: string; label: string; light?: boolean; align?: 'left' | 'center'; id?: string }
+const { n, label, light = false, align = 'left', id } = Astro.props;
+---
+<header class:list={['sh', `sh--${align}`]} data-reveal>
+  <ChapterLabel n={n} label={label} light={light} />
+  <DisplayTitle light={light} id={id}><slot name="title" /></DisplayTitle>
+  {Astro.slots.has('default') && <p class:list={['sh__lead', { 'sh__lead--light': light }]}><slot /></p>}
+</header>
+<style>
+  .sh { display: grid; gap: var(--s-4); max-width: 46rem; }
+  .sh--center { margin-inline: auto; text-align: center; justify-items: center; }
+  .sh__lead { font-size: var(--fs-lg); line-height: 1.45; color: var(--c-cocoa); max-width: 36rem; }
+  .sh__lead--light { color: var(--c-cream); }
+</style>

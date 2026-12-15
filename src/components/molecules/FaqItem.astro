@@ -1,0 +1,18 @@
+---
+/** Molécula: pregunta frecuente (acordeón nativo). */
+import Icon from '@atoms/Icon.astro';
+interface Props { q: string; open?: boolean }
+const { q, open = false } = Astro.props;
+---
+<details class="faq" open={open}>
+  <summary class="faq__q">{q}<span class="faq__icon"><Icon name="plus" size={18} /></span></summary>
+  <div class="faq__a"><slot /></div>
+</details>
+<style>
+  .faq { border-bottom: 1px solid var(--line); }
+  .faq__q { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding: var(--s-4) 0; cursor: pointer; font-family: var(--f-display); font-weight: 400; font-size: var(--fs-lg); color: var(--c-wine); }
+  .faq__q::-webkit-details-marker { display: none; }
+  .faq__icon { display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--line); flex: none; transition: transform .4s var(--ease-bounce), background .2s; }
+  .faq[open] .faq__icon { transform: rotate(45deg); background: var(--c-wine); color: var(--c-butter); }
+  .faq__a { padding: 0 0 var(--s-6); max-width: 60ch; }
+</style>

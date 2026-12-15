@@ -1,0 +1,96 @@
+---
+/**
+ * Organismo: "Juega con tu comida". Tablero de cuadros (como la referencia
+ * de las galletas) con alfajores que se arrastran y se lanzan con física.
+ * Si metes 6 en la caja, te ofrece pedir la Caja Clásica de verdad.
+ */
+import SectionHeader from '@molecules/SectionHeader.astro';
+import AlfajorTop from '@atoms/AlfajorTop.astro';
+import Button from '@atoms/Button.astro';
+import { flavors } from '@data/products';
+const pieces = Array.from({ length: 10 }, (_, i) => flavors[i % flavors.length].id);
+const GOAL = 6;
+---
+<section class="play" id="juega" aria-labelledby="play-title">
+  <div class="container play__grid">
+    <div class="play__copy">
+      <SectionHeader n="✦" label="Extra · solo por diversión" id="play-title">
+        <Fragment slot="title">Mientras te decides.</Fragment>
+        Un ratico de juego, opcional: arrastra los alfajores y llena la caja. Para pedir no tienes que jugar, eso se hace en el catálogo.
+      </SectionHeader>
+      <div class="play__score" data-reveal>
+        <span class="play__num" data-play-count>0</span><span class="play__of">/{GOAL}</span>
+        <span class="play__label">alfajores en la caja</span>
+      </div>
+      <div class="play__actions">
+        <Button variant="ghost" size="sm" data-play-reset>Desordenar de nuevo</Button>
+      </div>
+    </div>
+
+    <div class="play__table" data-reveal>
+      <div class="board" data-board data-goal={GOAL} role="application" aria-label="Tablero con alfajores para arrastrar">
+        <div class="board__box" data-board-box>
+          <span class="board__box-label">tu caja</span>
+        </div>
+        {pieces.map((f, i) => (
+          <div class="piece" data-piece tabindex="0" aria-label={`Alfajor ${flavors.find((x) => x.id === f)?.name}`}>
+            <svg viewBox="-30 -30 60 60" aria-hidden="true"><AlfajorTop r={27} flavor={f} seed={i + 3} /></svg>
+          </div>
+        ))}
+        <div class="board__win" data-board-win hidden>
+          <p class="board__win-title">Caja llena.</p>
+          <p>Si se te antojó, las de verdad están en el catálogo.</p>
+          <Button size="md" href="#catalogo">Ver las cajas</Button>
+        </div>
+      </div>
+      <p class="play__hint" aria-hidden="true">Agárralos y lánzalos</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .play { padding-block: var(--s-16); background: var(--c-cream); overflow: hidden; }
+  .play__grid { display: grid; gap: var(--s-12); align-items: center; }
+  .play__copy { display: grid; gap: var(--s-8); }
+  .play__score { display: flex; align-items: baseline; gap: .4rem; flex-wrap: wrap; color: var(--c-wine); }
+  .play__num { font-family: var(--f-poster); font-weight: 400; font-size: clamp(5rem, 4rem + 4vw, 8rem); line-height: .8; display: inline-block; }
+  .play__num.is-pop { animation: numPop .5s var(--ease-bounce); }
+  @keyframes numPop { 40% { transform: scale(1.3) rotate(-6deg); } }
+  .play__of { font-family: var(--f-poster); font-weight: 400; font-size: 2.4rem; opacity: .4; }
+  .play__label { width: 100%; font-size: var(--fs-sm); }
+
+  .play__table { position: relative; padding: var(--s-6); }
+  .play__table::before { content: ''; position: absolute; inset: 0; border-radius: var(--r-lg); background: #b9b47c; transform: rotate(-3deg); opacity: .5; }
+  .board {
+    --cell: 12.5%;
+    position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-md);
+    border: 1px solid var(--line); box-shadow: var(--shadow-pop);
+    background:
+      conic-gradient(var(--c-sky) 25%, var(--c-butter) 0 50%, var(--c-sky) 0 75%, var(--c-butter) 0) 0 0 / calc(var(--cell) * 2) calc(var(--cell) * 2 * 4 / 3);
+    overflow: hidden; touch-action: none; user-select: none;
+  }
+  .board__box {
+    position: absolute; right: 4%; bottom: 6%; width: 34%; height: 40%;
+    border-radius: 14px; background: #fbe9ee; border: 1px solid var(--line);
+    box-shadow: inset 0 0 0 8px var(--c-blush);
+    transition: transform .5s var(--ease-bounce), background .3s;
+  }
+  .board__box.is-hot { transform: scale(1.04) rotate(-1deg); background: #fff3f6; }
+  .board__box.is-full { background: var(--c-butter); }
+  .board__box-label { position: absolute; top: -.9rem; left: 50%; translate: -50% 0; padding: .1rem .7rem; border-radius: var(--r-pill); background: var(--c-wine); color: var(--c-butter); font-size: .7rem; font-weight: 700; letter-spacing: .02em; text-transform: lowercase; white-space: nowrap; }
+  .piece { position: absolute; left: 0; top: 0; width: var(--size, 64px); height: var(--size, 64px); cursor: grab; will-change: transform; touch-action: none; border-radius: 50%; }
+  .piece:active { cursor: grabbing; }
+  .piece svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 6px rgb(58 30 18 / .25)); transition: filter .2s; }
+  .piece.is-held svg { filter: drop-shadow(0 18px 14px rgb(58 30 18 / .35)); }
+  .board__win { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--s-2); text-align: center; background: rgb(251 245 233 / .88); backdrop-filter: blur(3px); animation: winIn .6s var(--ease-bounce); color: var(--c-wine); }
+  .board__win-title { font-family: var(--f-display); font-weight: 400; font-size: var(--fs-2xl); line-height: 1; }
+  @keyframes winIn { from { opacity: 0; transform: scale(.9); } }
+  .play__hint { position: absolute; left: 0; bottom: -1.6rem; font-size: var(--fs-xs); font-weight: 600; letter-spacing: .02em; text-transform: lowercase; color: var(--c-wine); }
+  @media (min-width: 960px) { .play__grid { grid-template-columns: .8fr 1.2fr; } }
+  @media (max-width: 600px) { .board { aspect-ratio: 3 / 4; } }
+</style>
+
+<script>
+  import { initPlayground } from '@scripts/playground';
+  initPlayground();
+</script>

@@ -1,0 +1,35 @@
+---
+/** Organismo: Quiénes somos. */
+import SectionHeader from '@molecules/SectionHeader.astro';
+import MemberCard from '@molecules/MemberCard.astro';
+import ValueItem from '@molecules/ValueItem.astro';
+---
+<section class="about" id="nosotras" aria-labelledby="about-title">
+  <div class="container about__grid">
+    <div class="about__copy">
+      <SectionHeader n="01" label="Nosotras" id="about-title">
+        <Fragment slot="title">dos chicas, un horno y <em>mucho</em> arequipe.</Fragment>
+        Somos dos amigas que decidieron hornear en serio. Hacemos alfajores en tandas pequeñas, con mantequilla de verdad y arequipe cocinado sin afán, y los empacamos como si cada caja fuera un regalo. Porque casi siempre lo es.
+      </SectionHeader>
+      <ul class="about__values">
+        <ValueItem title="Tandas pequeñas" index={0}>Horneamos cada pedido; nada de vitrina de hace tres días.</ValueItem>
+        <ValueItem title="Ingredientes de verdad" index={1}>Mantequilla, maicena y arequipe espeso. Sin atajos.</ValueItem>
+        <ValueItem title="Empaque que enamora" index={2}>Papel de seda, cinta y una nota. Abrir la caja también cuenta.</ValueItem>
+      </ul>
+    </div>
+    <div class="about__cards">
+      <MemberCard role="la de la masa" title="Tapas perfectas" tone="sky" tilt={-1.5}>Mide, amasa y hornea hasta que se deshacen en la boca.</MemberCard>
+      <MemberCard role="la del arequipe" title="Relleno generoso" tone="butter" tilt={1.5}>Cocina el arequipe y arma cada caja a mano.</MemberCard>
+    </div>
+  </div>
+</section>
+<style>
+  .about { padding-block: var(--s-32) var(--s-24); background: var(--c-cream); position: relative; }
+  .about::before { content: ''; position: absolute; top: 0; right: 0; width: clamp(80px, 14vw, 220px); height: 100%; background: var(--stripes); opacity: .9; mask: linear-gradient(to left, #000 40%, transparent); }
+  .about__grid { position: relative; display: grid; gap: var(--s-16); align-items: center; }
+  .about__values { display: grid; gap: var(--s-6); margin: var(--s-12) 0 0; padding: 0; }
+  .about__cards { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); align-items: start; }
+  .about__cards > :global(:last-child) { margin-top: var(--s-16); }
+  @media (min-width: 960px) { .about__grid { grid-template-columns: 1.1fr 1fr; } }
+  @media (max-width: 520px) { .about__cards { grid-template-columns: 1fr; } .about__cards > :global(:last-child) { margin-top: 0; } }
+</style>

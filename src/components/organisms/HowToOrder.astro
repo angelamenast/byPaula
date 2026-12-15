@@ -1,0 +1,33 @@
+---
+/** Organismo: cómo pedir en 3 pasos + preguntas frecuentes. */
+import SectionHeader from '@molecules/SectionHeader.astro';
+import StepCard from '@molecules/StepCard.astro';
+import FaqItem from '@molecules/FaqItem.astro';
+import { site } from '@data/site';
+---
+<section class="how" id="pedir" aria-labelledby="how-title">
+  <div class="container">
+    <SectionHeader n="03" label="Cómo pedir" id="how-title">
+      <Fragment slot="title">Tres pasos y <em>listo</em>.</Fragment>
+    </SectionHeader>
+    <ol class="how__steps">
+      <StepCard n={1} title="Elige tu caja" index={0}>Ábrela en el catálogo, escoge sabores y, si es regalo, escribe la dedicatoria.</StepCard>
+      <StepCard n={2} title="Envía el pedido" index={1}>Desde “Mi pedido” nos llega todo por WhatsApp, ya escrito.</StepCard>
+      <StepCard n={3} title="Horneamos para ti" index={2}>Confirmamos pago y domicilio. {site.leadTime}.</StepCard>
+    </ol>
+
+    <div class="how__faq" data-reveal>
+      <h3 class="how__faq-title">Preguntas que nos hacen</h3>
+      <FaqItem q="¿Hacen domicilios?" open>Sí, en Popayán. El valor depende del barrio y te lo confirmamos por WhatsApp. También puedes recoger.</FaqItem>
+      <FaqItem q="¿Cuánto duran los alfajores?">Hasta 10 días en un lugar fresco y en su caja cerrada. Aunque casi nunca llegan a tanto.</FaqItem>
+      <FaqItem q="¿Con cuánto tiempo debo pedir?">Mínimo 48 horas. Para eventos o más de 24 unidades, escríbenos con una semana.</FaqItem>
+      <FaqItem q="¿Cómo pago?">Transferencia, Nequi o efectivo contra entrega. Te enviamos los datos al confirmar.</FaqItem>
+    </div>
+  </div>
+</section>
+<style>
+  .how { padding-block: var(--s-24); background: var(--c-butter); position: relative; }
+  .how__steps { display: grid; gap: var(--s-6); margin: var(--s-12) 0 var(--s-24); padding: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .how__faq { max-width: 52rem; margin-inline: auto; padding: var(--s-8); border-radius: var(--r-lg); background: var(--c-cream); border: 1px solid var(--line); box-shadow: var(--shadow-pop); }
+  .how__faq-title { font-family: var(--f-poster); font-weight: 400; font-weight: 400; text-transform: lowercase; font-size: var(--fs-xl); color: var(--c-wine); margin-bottom: var(--s-2); }
+</style>

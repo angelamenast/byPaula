@@ -1,0 +1,60 @@
+---
+/**
+ * Átomo: ilustración "flat lay" de una caja abierta con alfajores.
+ * La tapa se desliza al hacer hover (tarjeta) o al abrir el detalle.
+ */
+import AlfajorTop from './AlfajorTop.astro';
+import { boxTones, gridFor } from '@data/art';
+import { flavors } from '@data/products';
+import { site } from '@data/site';
+interface Props { units: number; tone: keyof typeof boxTones; seed?: number; class?: string; title?: string }
+const { units, tone, seed = 1, class: cls = '', title } = Astro.props;
+const t = boxTones[tone];
+const { cols, rows } = gridFor(units);
+const cell = 56, pad = 16;
+const bw = cols * cell + pad * 2, bh = rows * cell + pad * 2;
+const m = 34;
+const vw = bw + m * 2, vh = bh + m * 2;
+const items = Array.from({ length: cols * rows }, (_, i) => ({
+  x: m + pad + (i % cols) * cell + cell / 2,
+  y: m + pad + Math.floor(i / cols) * cell + cell / 2,
+  flavor: flavors[(i + seed) % flavors.length].id,
+  i,
+}));
+---
+<svg class:list={['boxart', cls]} viewBox={`0 0 ${vw} ${vh}`} role="img" aria-label={title ?? `Caja de ${units} alfajores`}>
+  <ellipse cx={vw / 2 + 6} cy={vh - m / 2 - 2} rx={bw / 2} ry="9" fill="#3a1e12" opacity=".14" />
+  <rect x={m} y={m} width={bw} height={bh} rx="14" fill={t.box} />
+  <rect x={m + 7} y={m + 7} width={bw - 14} height={bh - 14} rx="9" fill={t.paper} />
+  {Array.from({ length: 6 }, (_, i) => (
+    <path d={`M ${m + 10} ${m + 14 + i * (bh - 24) / 5} q ${bw / 4} -6 ${bw / 2} 0 t ${bw / 2 - 20} 0`} stroke={t.box} stroke-width="1" fill="none" opacity=".35" />
+  ))}
+  <g class="boxart__items">
+    {items.map((it) => (
+      <AlfajorTop x={it.x} y={it.y} r={cell * 0.41} flavor={it.flavor} seed={it.i + seed * 31} class="boxart__alf" style={`--i:${it.i}`} />
+    ))}
+  </g>
+  <g class="boxart__lid">
+    <rect x={m - 4} y={m - 4} width={bw + 8} height={bh + 8} rx="16" fill={t.lid} stroke={t.box} stroke-width="2" />
+    <rect x={m + bw / 2 - 12} y={m - 4} width="24" height={bh + 8} fill={t.ribbon} />
+    <rect x={m - 4} y={m + bh / 2 - 12} width={bw + 8} height="24" fill={t.ribbon} />
+    <circle cx={m + bw / 2} cy={m + bh / 2} r={Math.min(bw, bh) * 0.22} fill={t.label} stroke={t.ribbon} stroke-width="3" />
+    <text x={m + bw / 2} y={m + bh / 2 + 2} text-anchor="middle" dominant-baseline="middle"
+      font-family="Bodoni Moda, serif" font-weight="600" font-size={Math.min(bw, bh) * 0.1} fill={t.ink}>{site.name}</text>
+    <text x={m + bw / 2} y={m + bh / 2 + Math.min(bw, bh) * 0.11} text-anchor="middle"
+      font-family="DM Sans, sans-serif" font-weight="700" font-size={Math.min(bw, bh) * 0.045} letter-spacing="2" fill={t.ink}>x{units}</text>
+  </g>
+</svg>
+<style>
+  .boxart { width: 100%; height: auto; overflow: visible; }
+  .boxart__lid {
+    transform-box: fill-box; transform-origin: 85% 90%;
+    transform: translate(46%, 30%) rotate(14deg);
+    transition: transform .7s var(--ease-out);
+  }
+  .boxart :global(.boxart__alf) {
+    transform-box: fill-box; transform-origin: center;
+    transition: transform .5s var(--ease-bounce);
+    transition-delay: calc(var(--i) * 25ms);
+  }
+</style>

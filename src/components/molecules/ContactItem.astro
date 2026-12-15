@@ -1,0 +1,19 @@
+---
+/** Molécula: dato de contacto con ícono. */
+import Icon from '@atoms/Icon.astro';
+interface Props { icon: 'whatsapp' | 'instagram' | 'tiktok' | 'mail' | 'pin' | 'clock'; label: string; value: string; href?: string }
+const { icon, label, value, href } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+<Tag class="ci" href={href} target={href?.startsWith('http') ? '_blank' : undefined} rel={href?.startsWith('http') ? 'noopener' : undefined}>
+  <span class="ci__icon"><Icon name={icon} size={22} /></span>
+  <span class="ci__txt"><span class="ci__label">{label}</span><span class="ci__value">{value}</span></span>
+</Tag>
+<style>
+  .ci { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-3) 0; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .ci__icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--c-milk); color: var(--c-wine); box-shadow: var(--shadow-soft); flex: none; transition: transform .4s var(--ease-bounce); }
+  a.ci:hover .ci__icon { transform: translateY(-2px); }
+  .ci__txt { display: grid; }
+  .ci__label { font-size: var(--fs-xs); letter-spacing: .02em; text-transform: lowercase; opacity: .7; }
+  .ci__value { font-weight: 600; font-size: var(--fs-md); }
+</style>

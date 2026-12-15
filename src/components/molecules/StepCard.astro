@@ -1,0 +1,16 @@
+---
+/** Molécula: paso del proceso de pedido. */
+interface Props { n: number; title: string; index?: number }
+const { n, title, index = 0 } = Astro.props;
+---
+<li class="step" data-reveal style={`--d:${index * 90}ms`}>
+  <span class="step__n">0{n}</span>
+  <h3 class="step__title">{title}</h3>
+  <p class="step__text"><slot /></p>
+</li>
+<style>
+  .step { position: relative; list-style: none; padding: var(--s-8) var(--s-6) var(--s-6); border-top: 1px solid var(--line); transition-delay: var(--d); }
+  .step__n { font-family: var(--f-poster); font-weight: 400; font-size: clamp(4rem, 3rem + 4vw, 7rem); line-height: .8; color: var(--c-wine); display: block; margin-bottom: var(--s-4); }
+  .step__title { font-family: var(--f-display); font-weight: 400; font-size: var(--fs-xl); color: var(--c-wine); margin-bottom: var(--s-3); }
+  .step__text { color: var(--c-cocoa); max-width: 28ch; }
+</style>

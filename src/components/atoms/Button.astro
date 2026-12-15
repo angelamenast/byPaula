@@ -1,0 +1,46 @@
+---
+/** Átomo: botón/enlace con las variantes de la marca. */
+interface Props {
+  href?: string;
+  variant?: 'wine' | 'butter' | 'ghost' | 'cream';
+  size?: 'sm' | 'md' | 'lg';
+  type?: 'button' | 'submit';
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, variant = 'wine', size = 'md', type = 'button', class: cls = '', ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag
+  href={href}
+  type={href ? undefined : type}
+  class:list={['btn', `btn--${variant}`, `btn--${size}`, cls]}
+  {...rest}
+>
+  <span class="btn__label"><slot /></span>
+</Tag>
+
+<style>
+  .btn {
+    --bg: var(--c-wine); --fg: var(--c-butter); --bd: var(--c-wine);
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+    border: 1px solid var(--bd);
+    background: var(--bg); color: var(--fg);
+    border-radius: var(--r-pill);
+    font-weight: 500; letter-spacing: 0;
+    text-decoration: none; white-space: nowrap;
+    box-shadow: 0 0 0 0 transparent;
+    transition: transform .35s var(--ease-bounce), box-shadow .35s var(--ease-out), background .25s;
+  }
+  .btn:hover { transform: translate(-3px, -3px); box-shadow: var(--shadow-soft); }
+  .btn:active { transform: translate(0, 0); box-shadow: 0 0 0 0 transparent; }
+  .btn__label { display: inline-flex; align-items: center; gap: var(--s-2); }
+  .btn--sm { padding: .45rem 1rem; font-size: var(--fs-sm); }
+  .btn--md { padding: .75rem 1.5rem; font-size: var(--fs-md); }
+  .btn--lg { padding: 1rem 2rem; font-size: var(--fs-lg); }
+  .btn--butter { --bg: var(--c-butter); --fg: var(--c-wine); --bd: transparent; }
+  .btn--cream { --bg: rgb(255 253 250 / .7); --fg: var(--c-wine); --bd: rgb(255 255 255 / .8); backdrop-filter: blur(10px); }
+  .btn--ghost { --bg: transparent; --fg: var(--c-wine); --bd: var(--line); }
+  .btn[disabled] { opacity: .5; pointer-events: none; }
+</style>

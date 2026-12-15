@@ -1,0 +1,15 @@
+---
+/** Molécula: valor de la marca (ícono dibujado + texto). */
+interface Props { title: string; index?: number }
+const { title, index = 0 } = Astro.props;
+---
+<li class="vi" data-reveal style={`--d:${index * 80}ms`}>
+  <span class="vi__dot" aria-hidden="true">✦</span>
+  <div><h3 class="vi__title">{title}</h3><p class="vi__text"><slot /></p></div>
+</li>
+<style>
+  .vi { list-style: none; display: flex; gap: var(--s-4); align-items: flex-start; transition-delay: var(--d); }
+  .vi__dot { color: var(--c-wine); font-size: 1.4rem; line-height: 1.2; }
+  .vi__title { font-family: var(--f-display); font-weight: 400; font-size: var(--fs-lg); color: var(--c-wine); margin-bottom: var(--s-1); }
+  .vi__text { font-size: var(--fs-sm); }
+</style>

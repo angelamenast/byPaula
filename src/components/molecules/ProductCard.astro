@@ -1,0 +1,84 @@
+---
+/** Molécula: tarjeta de caja. Al hacer clic se expande (ver ProductDialog). */
+import BoxArt from '@atoms/BoxArt.astro';
+import Badge from '@atoms/Badge.astro';
+import Icon from '@atoms/Icon.astro';
+import { formatCOP, type Product } from '@data/products';
+interface Props { product: Product; index: number }
+const { product: p, index } = Astro.props;
+---
+<article class:list={['pcard', `pcard--${p.tone}`]} data-reveal style={`--d:${index * 70}ms`}>
+  <button class="pcard__hit" type="button" data-open-product={p.id} aria-haspopup="dialog" aria-label={`Ver ${p.name}`}>
+    <span class="pcard__inner" data-tilt>
+      {p.badge && <Badge class="pcard__badge" tone={p.tone === 'wine' ? 'butter' : 'wine'} tilt={0}>{p.badge}</Badge>}
+      <span class="pcard__units">x{p.units}{p.quote ? '+' : ''}</span>
+      <span class="pcard__art" data-art={p.id}>
+        {p.photo ? <img src={p.photo} alt={p.name} loading="lazy" /> : <BoxArt units={p.units} tone={p.tone} seed={index} title={p.name} />}
+      </span>
+      <span class="pcard__body">
+        <span class="pcard__name">{p.name}</span>
+        <span class="pcard__short">{p.short}</span>
+        <span class="pcard__foot">
+          <span class="pcard__price">{p.quote ? 'Cotiza' : formatCOP(p.price)}</span>
+          <span class="pcard__cta">Abrir caja <Icon name="plus" size={16} /></span>
+        </span>
+      </span>
+    </span>
+  </button>
+</article>
+
+<style>
+  .pcard {
+    --bg: var(--c-sky); --fg: var(--c-wine);
+    perspective: 900px;
+    transition-delay: var(--d);
+  }
+  .pcard--butter { --bg: var(--c-butter); }
+  .pcard--blush { --bg: var(--c-blush); }
+  .pcard--wine { --bg: var(--c-wine); --fg: var(--c-butter); }
+  .pcard__hit { all: unset; display: block; width: 100%; cursor: pointer; border-radius: var(--r-lg); }
+  .pcard__hit:focus-visible { outline: 3px solid var(--c-wine); outline-offset: 4px; }
+  .pcard__inner {
+    position: relative; display: flex; flex-direction: column; height: 100%;
+    padding: var(--s-6);
+    border-radius: var(--r-lg);
+    background: var(--bg); color: var(--fg);
+    border: 1px solid var(--line);
+    box-shadow: 0 0 0 0 var(--c-wine);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform-style: preserve-3d;
+    transition: transform .5s var(--ease-out), box-shadow .4s var(--ease-out);
+    overflow: hidden;
+  }
+  .pcard__inner::before {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / .45), transparent 45%);
+    opacity: 0; transition: opacity .3s;
+  }
+  .pcard__hit:hover .pcard__inner { box-shadow: var(--shadow-soft); }
+  .pcard--wine .pcard__hit:hover .pcard__inner { box-shadow: var(--shadow-soft); }
+  .pcard__hit:hover .pcard__inner::before { opacity: 1; }
+  :global(.pcard__badge) { position: absolute; top: var(--s-4); right: var(--s-4); z-index: 2; }
+  .pcard__units {
+    position: absolute; top: var(--s-3); left: var(--s-6);
+    font-family: var(--f-poster); font-weight: 400; font-size: 3.4rem; line-height: 1; opacity: .16;
+  }
+  .pcard__art { display: block; padding: var(--s-6) var(--s-4) 0; transform: translateZ(40px); }
+  .pcard__art :global(img) { aspect-ratio: 4/3; object-fit: cover; border-radius: var(--r-md); }
+  .pcard__hit:hover .pcard__art :global(.boxart__lid) { transform: translate(82%, 58%) rotate(30deg); }
+  .pcard__hit:hover .pcard__art :global(.boxart__alf) { transform: scale(1.03); }
+  .pcard__body { display: grid; gap: var(--s-2); margin-top: auto; padding-top: var(--s-6); transform: translateZ(25px); }
+  .pcard__name { font-family: var(--f-display); font-weight: 400; font-size: var(--fs-xl); line-height: .95; letter-spacing: -.02em; }
+  .pcard__short { font-size: var(--fs-sm); color: var(--c-cocoa); }
+  .pcard--wine .pcard__short { color: var(--c-cream); }
+  .pcard__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); margin-top: var(--s-2); }
+  .pcard__price { font-family: var(--f-poster); font-weight: 400; font-size: 1.6rem; letter-spacing: .01em; }
+  .pcard__cta {
+    display: inline-flex; align-items: center; gap: .3rem;
+    padding: .4rem .9rem; border-radius: var(--r-pill);
+    background: var(--fg); color: var(--bg);
+    font-size: var(--fs-xs); font-weight: 700; text-transform: lowercase; letter-spacing: .08em;
+    transition: transform .3s var(--ease-bounce);
+  }
+  .pcard__hit:hover .pcard__cta { transform: translateX(3px); }
+</style>

@@ -1,0 +1,57 @@
+---
+/** Organismo: contacto. El formulario abre WhatsApp con el mensaje escrito. */
+import SectionHeader from '@molecules/SectionHeader.astro';
+import ContactItem from '@molecules/ContactItem.astro';
+import Button from '@atoms/Button.astro';
+import Icon from '@atoms/Icon.astro';
+import { site } from '@data/site';
+---
+<section class="contact" id="contacto" aria-labelledby="contact-title">
+  <div class="container contact__grid">
+    <div class="contact__info">
+      <SectionHeader n="04" label="Contacto" id="contact-title">
+        <Fragment slot="title">Escríbenos.</Fragment>
+        Pedidos, eventos, colaboraciones o solo para decirnos qué sabor quieres que inventemos.
+      </SectionHeader>
+      <div class="contact__list">
+        <ContactItem icon="whatsapp" label="WhatsApp" value={site.whatsappLabel} href={`https://wa.me/${site.whatsapp}`} />
+        <ContactItem icon="instagram" label="Instagram" value={`@${site.instagram}`} href={`https://instagram.com/${site.instagram}`} />
+        <ContactItem icon="mail" label="Correo" value={site.email} href={`mailto:${site.email}`} />
+        <ContactItem icon="pin" label="Dónde" value={`${site.city} · domicilios y puntos de entrega`} />
+        <ContactItem icon="clock" label="Horario" value={site.hours} />
+      </div>
+    </div>
+
+    <form class="contact__form" data-contact-form data-reveal>
+      <label class="cf"><span>Nombre</span><input name="name" required autocomplete="name" /></label>
+      <label class="cf"><span>¿Sobre qué?</span>
+        <select name="topic">
+          <option>Un pedido</option><option>Un evento</option><option>Una colaboración</option><option>Otra cosa</option>
+        </select>
+      </label>
+      <label class="cf"><span>Mensaje</span><textarea name="message" rows="4" required placeholder="Cuéntanos…"></textarea></label>
+      <Button type="submit" size="lg" variant="butter"><Icon name="whatsapp" size={20} /> Enviar por WhatsApp</Button>
+    </form>
+  </div>
+</section>
+<style>
+  .contact { padding-block: var(--s-24); background: linear-gradient(180deg, var(--c-cream), var(--c-blush)); color: var(--c-cocoa); }
+  .contact__grid { display: grid; gap: var(--s-16); align-items: start; }
+  .contact__list { display: grid; margin-top: var(--s-8); }
+  .contact__form { position: relative; display: grid; gap: var(--s-4); padding: var(--s-8); border-radius: var(--r-lg); background: var(--stripes); border: 1px solid rgb(255 255 255 / .5); box-shadow: var(--shadow-soft); }
+  :global(.contact__stamp) { position: absolute; top: -50px; right: -20px; rotate: 12deg; }
+  .cf { display: grid; gap: .3rem; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .02em; text-transform: lowercase; color: var(--c-wine); }
+  .cf span { background: rgb(255 253 250 / .8); justify-self: start; padding: 0 .4rem; border-radius: 4px; }
+  .cf input, .cf textarea, .cf select { padding: .8rem 1rem; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--c-white); font-size: var(--fs-md); letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--c-cocoa); }
+  @media (min-width: 960px) { .contact__grid { grid-template-columns: 1fr 1fr; } }
+</style>
+<script>
+  import { waLink } from '@data/site';
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const text = `¡Hola! Soy ${fd.get('name')}. Les escribo por: ${fd.get('topic')}.\n\n${fd.get('message')}`;
+    window.open(waLink(text), '_blank', 'noopener');
+  });
+</script>

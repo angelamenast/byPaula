@@ -1,0 +1,31 @@
+---
+/** Organismo: catálogo de cajas con tarjetas expandibles. */
+import SectionHeader from '@molecules/SectionHeader.astro';
+import ProductCard from '@molecules/ProductCard.astro';
+import ProductDialog from './ProductDialog.astro';
+import { products } from '@data/products';
+---
+<section class="catalog" id="catalogo" aria-labelledby="catalog-title">
+  <div class="container">
+    <div class="catalog__head">
+      <SectionHeader n="02" label="Cajas & regalos" id="catalog-title">
+        <Fragment slot="title">Elige tu caja. <em>Ábrela</em>.</Fragment>
+        Toca una caja para ver qué trae, elegir sabores y sumarla a tu pedido. Al final lo mandas por WhatsApp.
+      </SectionHeader>
+    </div>
+    <div class="catalog__grid">
+      {products.map((p, i) => <ProductCard product={p} index={i} />)}
+    </div>
+  </div>
+  <ProductDialog />
+</section>
+<style>
+  .catalog { position: relative; padding-block: var(--s-24); background: var(--c-paper); }
+  .catalog::before { content: ''; position: absolute; inset: 0 0 auto; height: 14px; background: var(--stripes); }
+  .catalog__head { margin-bottom: var(--s-16); }
+  .catalog__grid { display: grid; gap: var(--s-8); grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+</style>
+<script>
+  import { initCatalog } from '@scripts/catalog';
+  initCatalog();
+</script>

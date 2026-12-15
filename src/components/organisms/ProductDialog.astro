@@ -1,0 +1,98 @@
+---
+/**
+ * Organismo: detalle expandido de una caja (<dialog> nativo).
+ * Se llena desde JSON; las ilustraciones grandes vienen de <template>.
+ */
+import BoxArt from '@atoms/BoxArt.astro';
+import Badge from '@atoms/Badge.astro';
+import Button from '@atoms/Button.astro';
+import Icon from '@atoms/Icon.astro';
+import FlavorPicker from '@molecules/FlavorPicker.astro';
+import QtyStepper from '@molecules/QtyStepper.astro';
+import { products } from '@data/products';
+---
+<script type="application/json" id="products-data" set:html={JSON.stringify(products)} />
+{products.map((p, i) => (
+  <template id={`art-${p.id}`}>
+    {p.photo ? <img src={p.photo} alt={p.name} /> : <BoxArt units={p.units} tone={p.tone} seed={i} title={p.name} />}
+  </template>
+))}
+
+<dialog class="pd" id="product-dialog" aria-labelledby="pd-name">
+  <div class="pd__panel">
+    <button class="pd__close" type="button" data-pd-close aria-label="Cerrar"><Icon name="close" size={22} /></button>
+
+    <div class="pd__stage" data-pd-tone>
+      <div class="pd__art" data-pd-art></div>
+    </div>
+
+    <form class="pd__info" data-pd-form>
+      <Badge class="pd__badge" tone="wine" tilt={0}><span data-pd-badge></span></Badge>
+      <h2 class="pd__name" id="pd-name" data-pd-name></h2>
+      <p class="pd__price" data-pd-price></p>
+      <p class="pd__desc" data-pd-desc></p>
+      <ul class="pd__includes" data-pd-includes></ul>
+
+      <div data-pd-buyable>
+        <FlavorPicker name="flavor" />
+        <label class="pd__ded" data-pd-dedication>
+          <span>Dedicatoria (opcional)</span>
+          <textarea name="note" rows="2" maxlength="160" placeholder="Para la mejor mamá del mundo…"></textarea>
+        </label>
+        <div class="pd__buy">
+          <QtyStepper name="qty" />
+          <Button type="submit" size="md" class="pd__add"><Icon name="bag" size={18} /> Agregar al pedido</Button>
+        </div>
+      </div>
+
+      <div data-pd-quote hidden>
+        <Button size="md" variant="wine" data-pd-quote-link target="_blank" rel="noopener" href="#"><Icon name="whatsapp" size={18} /> Cotizar por WhatsApp</Button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<style>
+  .pd { padding: 0; border: 0; background: transparent; max-width: min(1040px, 100vw - 1.5rem); width: 100%; max-height: calc(100dvh - 1.5rem); color: var(--c-cocoa); overflow: visible; }
+  .pd::backdrop { background: rgb(58 30 18 / .55); backdrop-filter: blur(6px); }
+  .pd[open] { animation: pdIn .55s var(--ease-out); }
+  @keyframes pdIn { from { opacity: 0; transform: translateY(30px) scale(.96); } }
+  .pd__panel { position: relative; display: grid; max-height: calc(100dvh - 1.5rem); overflow: auto; border-radius: var(--r-lg); background: var(--c-cream); border: 1px solid var(--line); box-shadow: var(--shadow-soft); }
+  .pd__close { position: absolute; top: .8rem; right: .8rem; z-index: 5; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--c-cream); color: var(--c-wine); transition: transform .4s var(--ease-bounce); }
+  .pd__close:hover { transform: rotate(90deg); }
+
+  .pd__stage { position: relative; overflow: hidden; display: grid; place-items: center; padding: var(--s-12) var(--s-8); background: var(--stripes); min-height: 280px; }
+  .pd__stage[data-tone='wine'] { --c-sky: #6b1730; --c-butter: #4e0f22; }
+  .pd__stage[data-tone='blush'] { --c-sky: #f3c6d1; --c-butter: #fbe9ee; }
+  .pd__art { width: min(100%, 430px); }
+  .pd__art :global(img) { border-radius: var(--r-md); }
+  :global(.pd__stamp) { position: absolute; left: 1rem; bottom: 1rem; rotate: -10deg; }
+
+  /* La tapa sale volando y los alfajores "saltan" */
+  .pd__art :global(.boxart__lid) { transition: transform 1s var(--ease-out) .15s, opacity .6s .5s; }
+  .pd.is-open .pd__art :global(.boxart__lid) { transform: translate(-30%, -150%) rotate(-38deg); opacity: 0; }
+  .pd .pd__art :global(.boxart__alf) { transform: scale(0); }
+  .pd.is-open .pd__art :global(.boxart__alf) { animation: popIn .6s var(--ease-bounce) both; animation-delay: calc(.35s + var(--i) * 45ms); transform: none; }
+  @keyframes popIn { 0% { transform: scale(0) rotate(-40deg); } 100% { transform: scale(1) rotate(0); } }
+
+  .pd__info { display: grid; gap: var(--s-4); align-content: start; padding: var(--s-8) var(--s-6) var(--s-8); }
+  :global(.pd__badge) { justify-self: start; }
+  :global(.pd__badge:has(span:empty)) { display: none; }
+  .pd__name { font-family: var(--f-display); font-weight: 400; font-size: var(--fs-2xl); color: var(--c-wine); letter-spacing: -.03em; line-height: .9; }
+  .pd__price { font-family: var(--f-poster); font-weight: 400; font-size: 2rem; color: var(--c-wine); line-height: 1; }
+  .pd__desc { font-size: var(--fs-md); max-width: 46ch; }
+  .pd__includes { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
+  .pd__includes :global(li) { padding: .35rem .8rem; border-radius: var(--r-pill); background: var(--c-butter); color: var(--c-wine); font-size: var(--fs-xs); font-weight: 700; }
+  [data-pd-buyable] { display: grid; gap: var(--s-6); margin-top: var(--s-2); }
+  .pd__ded { display: grid; gap: var(--s-2); font-size: var(--fs-xs); font-weight: 700; letter-spacing: .02em; text-transform: lowercase; color: var(--c-wine); }
+  .pd__ded textarea { resize: vertical; padding: .7rem .9rem; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--c-white); font-size: var(--fs-sm); letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--c-cocoa); }
+  .pd__buy { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+  :global(.pd__add) { flex: 1; }
+
+  @media (min-width: 860px) {
+    .pd__panel { grid-template-columns: 1fr 1.05fr; overflow: hidden; }
+    .pd__stage { min-height: 100%; }
+    .pd__info { overflow: auto; max-height: calc(100dvh - 1.5rem); padding: var(--s-12) var(--s-8); }
+  }
+  ::view-transition-group(box-morph) { animation-duration: .55s; animation-timing-function: cubic-bezier(.22,1,.36,1); }
+</style>

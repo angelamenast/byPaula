@@ -1,0 +1,24 @@
+---
+/** Organismo: cinta de texto infinita (estilo póster tiramisú). */
+interface Props { items?: string[]; tone?: 'wine' | 'butter'; tilt?: number; reverse?: boolean }
+const { items = ['Alfajores', 'Arequipe', 'Hecho a mano', 'Cajas para regalar', 'Popayán'], tone = 'wine', tilt = 0, reverse = false } = Astro.props;
+const row = [...items, ...items];
+---
+<div class:list={['mq', `mq--${tone}`, { 'mq--rev': reverse }]} style={`--tilt:${tilt}deg`} aria-hidden="true">
+  <div class="mq__track">
+    {[0, 1].map(() => (
+      <div class="mq__row">{row.map((t) => <span class="mq__item">{t}<i>✦</i></span>)}</div>
+    ))}
+  </div>
+</div>
+<style>
+  .mq { position: relative; z-index: 4; overflow: hidden; transform: rotate(var(--tilt)); margin-inline: -2vw; border-block: 2px solid var(--c-wine); }
+  .mq--wine { background: var(--c-wine); color: var(--c-butter); }
+  .mq--butter { background: var(--c-butter); color: var(--c-wine); }
+  .mq__track { display: flex; width: max-content; animation: slide 60s linear infinite; }
+  .mq--rev .mq__track { animation-direction: reverse; }
+  .mq__row { display: flex; }
+  .mq__item { display: inline-flex; align-items: center; gap: 1.5rem; padding: .6rem 0 .5rem 1.5rem; font-family: var(--f-display); font-weight: 500; font-size: clamp(1.3rem, 1rem + 1.4vw, 2.2rem); letter-spacing: 0; white-space: nowrap; }
+  .mq__item i { font-style: normal; font-size: .6em; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+</style>

@@ -1,0 +1,21 @@
+---
+/** Átomo: título editorial en Bodoni itálica (como el póster BROWNIES). */
+interface Props { as?: 'h1' | 'h2' | 'h3'; size?: 'xl' | '2xl' | 'mega'; light?: boolean; class?: string; id?: string }
+const { as: Tag = 'h2', size = '2xl', light = false, class: cls = '', id } = Astro.props;
+---
+<Tag id={id} class:list={['dt', `dt--${size}`, { 'dt--light': light }, cls]}><slot /></Tag>
+<style>
+  .dt {
+    font-family: var(--f-display);
+    font-weight: 400;
+    letter-spacing: -0.025em; line-height: 1;
+    text-transform: lowercase;
+    color: var(--c-wine);
+    text-wrap: balance;
+  }
+  .dt--xl { font-size: var(--fs-xl); }
+  .dt--2xl { font-size: var(--fs-2xl); }
+  .dt--mega { font-size: var(--fs-mega); }
+  .dt--light { color: var(--c-butter); }
+  .dt :global(em) { font-style: italic; font-weight: 400; color: var(--c-dulce); }
+</style>

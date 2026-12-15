@@ -1,0 +1,29 @@
+---
+/** Átomo: sello circular giratorio (homenaje al "One Bite" de la referencia). */
+interface Props { text?: string; center?: string; size?: number; class?: string }
+const { text = 'hecho a mano · con amor · ', center = 'un\nmordisco', size = 140, class: cls = '' } = Astro.props;
+const id = `stamp-${Math.random().toString(36).slice(2, 8)}`;
+const lines = center.split('\n');
+let ring = text;
+while (ring.length < 30) ring += text;
+---
+<div class:list={['stamp', cls]} style={`--size:${size}px`} aria-hidden="true">
+  <svg viewBox="0 0 200 200">
+    <defs><path id={id} d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+    <circle cx="100" cy="100" r="98" fill="var(--c-wine)" />
+    <g class="stamp__ring">
+      <text font-size="16" fill="var(--c-butter)" font-family="var(--f-body)" font-weight="700">
+        <textPath href={`#${id}`} textLength="486" lengthAdjust="spacing">{ring.toUpperCase()}</textPath>
+      </text>
+    </g>
+    {lines.map((l, i) => (
+      <text x="100" y={100 + (i - (lines.length - 1) / 2) * 34 + 10} text-anchor="middle"
+        font-family="var(--f-display)" font-style="italic" font-weight="500" font-size="36" fill="var(--c-cream)">{l}</text>
+    ))}
+  </svg>
+</div>
+<style>
+  .stamp { width: var(--size); height: var(--size); }
+  .stamp__ring { transform-origin: 100px 100px; animation: spin 18s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>

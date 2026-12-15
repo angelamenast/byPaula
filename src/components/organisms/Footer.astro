@@ -1,0 +1,35 @@
+---
+/** Organismo: pie de página con wordmark gigante. */
+import Logo from '@atoms/Logo.astro';
+import Icon from '@atoms/Icon.astro';
+import { site, nav } from '@data/site';
+---
+<footer class="foot">
+  <div class="container foot__top">
+    <Logo />
+    <nav class="foot__nav" aria-label="Pie de página">{nav.map((l) => <a href={l.href}>{l.label}</a>)}</nav>
+    <div class="foot__social">
+      <a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a>
+      <a href={`https://tiktok.com/@${site.tiktok}`} target="_blank" rel="noopener" aria-label="TikTok"><Icon name="tiktok" /></a>
+      <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="whatsapp" /></a>
+    </div>
+  </div>
+  <p class="foot__mega" aria-hidden="true">{site.name}</p>
+  <div class="container foot__bottom">
+    <span>© {site.year} {site.name} · {site.city}</span>
+    <span class="foot__hand">hecho con mantequilla y cariño</span>
+  </div>
+</footer>
+<style>
+  .foot { background: var(--stripes); padding-top: var(--s-12); overflow: hidden; border-top: 1px solid var(--line); }
+  .foot__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-6); padding: var(--s-4) var(--s-6); border-radius: var(--r-pill); background: var(--c-cream); border: 1px solid var(--line); }
+  .foot__nav { display: flex; flex-wrap: wrap; gap: var(--s-4); }
+  .foot__nav a { text-decoration: none; font-weight: 600; font-size: var(--fs-sm); color: var(--c-wine); }
+  .foot__social { display: flex; gap: var(--s-2); }
+  .foot__social a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--c-wine); color: var(--c-butter); transition: transform .4s var(--ease-bounce); }
+  .foot__social a:hover { transform: rotate(-12deg) scale(1.1); }
+  .foot__mega { margin: var(--s-8) 0 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(7rem, 30vw, 30rem); line-height: .8; letter-spacing: -.05em; color: var(--c-wine); text-align: center; white-space: nowrap; }
+  .foot__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-2); padding-block: var(--s-6); font-size: var(--fs-xs); color: var(--c-wine); font-weight: 600; }
+  .foot__bottom span { background: var(--c-cream); padding: .2rem .6rem; border-radius: var(--r-pill); }
+  .foot__hand { font-style: italic; }
+</style>

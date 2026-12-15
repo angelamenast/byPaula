@@ -1,0 +1,102 @@
+---
+/** Organismo: botón flotante + panel del pedido. Envía todo por WhatsApp. */
+import Icon from '@atoms/Icon.astro';
+import Button from '@atoms/Button.astro';
+import { site } from '@data/site';
+---
+<button class="fab" type="button" data-cart-open aria-controls="cart" aria-label="Ver mi pedido">
+  <Icon name="bag" size={22} />
+  <span class="fab__label">Mi pedido</span>
+  <span class="fab__count" data-cart-count>0</span>
+</button>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<dialog class="cart" id="cart" aria-labelledby="cart-title">
+  <div class="cart__panel">
+    <header class="cart__head">
+      <h2 id="cart-title" class="cart__title">Tu pedido</h2>
+      <button class="cart__close" type="button" data-cart-close aria-label="Cerrar"><Icon name="close" size={22} /></button>
+    </header>
+
+    <div class="cart__empty" data-cart-empty>
+      <p class="cart__empty-big">Tu caja está vacía</p>
+      <p>Elige una caja del catálogo y aparecerá aquí.</p>
+      <Button href="#catalogo" variant="butter" size="sm" data-cart-close>Ver cajas</Button>
+    </div>
+
+    <ul class="cart__list" data-cart-list></ul>
+
+    <form class="cart__form" data-cart-form>
+      <div class="cart__total"><span>Total</span><strong data-cart-total>$0</strong></div>
+      <p class="cart__note">El domicilio se cotiza aparte según tu barrio. {site.leadTime}.</p>
+      <label class="field"><span>Tu nombre</span><input name="name" required autocomplete="name" placeholder="¿Cómo te llamas?" /></label>
+      <fieldset class="field field--radio">
+        <legend>Entrega</legend>
+        <label><input type="radio" name="delivery" value="Domicilio" checked /> Domicilio</label>
+        <label><input type="radio" name="delivery" value="Recoger" /> Recoger</label>
+      </fieldset>
+      <label class="field" data-address><span>Dirección y barrio</span><input name="address" autocomplete="street-address" placeholder="Cra 5 # 10-20, Centro" /></label>
+      <label class="field"><span>¿Para cuándo?</span><input name="date" type="date" required /></label>
+      <label class="field"><span>Notas</span><textarea name="notes" rows="2" placeholder="Alergias, hora, detalles…"></textarea></label>
+      <Button type="submit" size="lg" class="cart__send"><Icon name="whatsapp" size={22} /> Enviar por WhatsApp</Button>
+    </form>
+  </div>
+</dialog>
+
+<style>
+  .fab {
+    position: fixed; right: clamp(.8rem, 2vw, 1.5rem); bottom: clamp(.8rem, 2vw, 1.5rem); z-index: 60;
+    display: inline-flex; align-items: center; gap: .6rem;
+    padding: .8rem 1rem .8rem 1.1rem; border-radius: var(--r-pill);
+    background: var(--c-wine); color: var(--c-butter); border: 1px solid rgb(255 255 255 / .5);
+    box-shadow: 0 10px 30px -10px rgb(58 30 18 / .6);
+    font-weight: 700; transition: transform .4s var(--ease-bounce);
+  }
+  .fab:hover { transform: translateY(-3px) rotate(-2deg); }
+  .fab.is-bump { animation: bump .6s var(--ease-bounce); }
+  @keyframes bump { 30% { transform: scale(1.18) rotate(-6deg); } }
+  .fab__count { display: grid; place-items: center; min-width: 1.6rem; height: 1.6rem; padding: 0 .35rem; border-radius: var(--r-pill); background: var(--c-butter); color: var(--c-wine); font-size: .85rem; }
+  .fab__label { display: none; }
+  @media (min-width: 640px) { .fab__label { display: inline; } }
+
+  .toast { position: fixed; left: 50%; bottom: 5.5rem; z-index: 70; translate: -50% 20px; opacity: 0; pointer-events: none; padding: .7rem 1.2rem; border-radius: var(--r-pill); background: var(--c-butter); color: var(--c-wine); border: 1px solid var(--line); font-size: var(--fs-sm); font-weight: 700; transition: opacity .3s, translate .45s var(--ease-bounce); white-space: nowrap; }
+  .toast.is-on { opacity: 1; translate: -50% 0; }
+
+  .cart { margin: 0 0 0 auto; padding: 0; border: 0; height: 100dvh; max-height: 100dvh; width: min(440px, 100vw); background: transparent; color: var(--c-cocoa); }
+  .cart::backdrop { background: rgb(58 30 18 / .45); backdrop-filter: blur(4px); }
+  .cart[open] .cart__panel { animation: slideIn .5s var(--ease-out); }
+  @keyframes slideIn { from { transform: translateX(100%); } }
+  .cart__panel { display: flex; flex-direction: column; gap: var(--s-4); height: 100%; overflow: auto; padding: var(--s-6); background: var(--c-cream); border-left: 1px solid var(--line); }
+  .cart__head { display: flex; justify-content: space-between; align-items: center; }
+  .cart__title { font-family: var(--f-display); font-weight: 400; font-size: var(--fs-xl); color: var(--c-wine); }
+  .cart__close { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--c-wine); }
+  .cart__empty { display: grid; gap: var(--s-3); justify-items: start; padding: var(--s-8) var(--s-6); border-radius: var(--r-lg); background: var(--stripes); }
+  .cart__empty p { background: var(--c-cream); padding: .2rem .5rem; border-radius: 6px; }
+  .cart__empty-big { font-family: var(--f-display); font-weight: 400; font-size: var(--fs-lg); color: var(--c-wine); }
+  .cart__list { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+  .cart__list :global(li) { display: grid; grid-template-columns: 1fr auto; gap: .2rem var(--s-3); padding: var(--s-4); border-radius: var(--r-md); background: var(--c-white); border: 1px solid var(--line); animation: popItem .45s var(--ease-bounce); }
+  @keyframes popItem { from { transform: scale(.9); opacity: 0; } }
+  .cart__list :global(.ci-name) { font-family: var(--f-display); font-weight: 400; font-size: 1.25rem; color: var(--c-wine); }
+  .cart__list :global(.ci-meta) { grid-column: 1; font-size: var(--fs-xs); opacity: .8; }
+  .cart__list :global(.ci-price) { grid-row: 1; grid-column: 2; font-weight: 700; color: var(--c-wine); }
+  .cart__list :global(.ci-actions) { grid-column: 2; grid-row: 2 / span 2; display: flex; align-items: center; gap: .3rem; }
+  .cart__list :global(.ci-actions button) { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--c-wine); font-weight: 700; line-height: 1; }
+  .cart__form { display: grid; gap: var(--s-3); margin-top: auto; }
+  .cart__total { display: flex; justify-content: space-between; align-items: baseline; padding-top: var(--s-3); border-top: 2px dashed var(--c-wine); font-family: var(--f-poster); font-weight: 400; font-size: 1.6rem; color: var(--c-wine); }
+  .cart__note { font-size: var(--fs-xs); opacity: .8; }
+  .field { display: grid; gap: .3rem; font-size: var(--fs-xs); font-weight: 700; letter-spacing: .02em; text-transform: lowercase; color: var(--c-wine); border: 0; padding: 0; margin: 0; }
+  .field input:not([type='radio']), .field textarea { padding: .65rem .85rem; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--c-white); font-size: var(--fs-sm); letter-spacing: 0; text-transform: none; font-weight: 400; color: var(--c-cocoa); }
+  .field--radio { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: center; }
+  .field--radio legend { width: 100%; margin-bottom: .3rem; }
+  .field--radio label { display: inline-flex; gap: .4rem; align-items: center; letter-spacing: 0; text-transform: none; font-size: var(--fs-sm); color: var(--c-cocoa); font-weight: 600; }
+  .field--radio input { accent-color: var(--c-wine); width: 18px; height: 18px; }
+  :global(.cart__send) { width: 100%; }
+  .cart.is-empty .cart__form, .cart.is-empty .cart__list { display: none; }
+  .cart:not(.is-empty) .cart__empty { display: none; }
+</style>
+
+<script>
+  import { initCartUI } from '@scripts/cart';
+  initCartUI();
+</script>

@@ -1,0 +1,30 @@
+---
+/**
+ * Átomo: alfajor visto desde arriba (SVG <g>). Se usa dentro de otro <svg>.
+ * Mientras no haya fotos, esta ilustración representa cada sabor.
+ */
+import { flavors } from '@data/products';
+import { seeded } from '@data/art';
+interface Props { flavor?: string; x?: number; y?: number; r?: number; seed?: number; class?: string; style?: string }
+const { flavor = 'clasico', x = 0, y = 0, r = 23, seed = 7, class: cls = '', style } = Astro.props;
+const f = flavors.find((v) => v.id === flavor) ?? flavors[0];
+const rnd = seeded(seed * 97 + 13);
+const inner = r * 0.89;
+const specks = Array.from({ length: 9 }, () => {
+  const a = rnd() * Math.PI * 2, d = rnd() * inner * 0.8;
+  return { cx: Math.cos(a) * d, cy: Math.sin(a) * d, s: 0.5 + rnd() * 0.8 };
+});
+const zig = Array.from({ length: 7 }, (_, i) => {
+  const yy = -inner * 0.7 + i * (inner * 1.4 / 6);
+  const w = Math.sqrt(Math.max(inner * inner - yy * yy, 0)) * 0.85;
+  return `${i % 2 ? w : -w},${yy}`;
+}).join(' ');
+---
+<g transform={`translate(${x} ${y})`}><g class:list={['alf', cls]} style={style}>
+  <circle r={r} cx="2.5" cy="3.5" fill="#3a1e12" opacity=".18" />
+  <circle r={r} fill={f.filling} />
+  <circle r={inner} fill={f.coat ?? f.cookie} />
+  {!f.coat && specks.map((p) => <circle cx={p.cx} cy={p.cy} r={p.s} fill="#c79a5c" opacity=".55" />)}
+  {f.id === 'choco' && <polyline points={zig} fill="none" stroke="#f1d6a3" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".9" />}
+  <path d={`M ${-inner * .62} ${-inner * .35} A ${inner * .75} ${inner * .75} 0 0 1 ${-inner * .2} ${-inner * .7}`} stroke="#fff" stroke-width={r * .09} stroke-linecap="round" fill="none" opacity=".45" />
+</g></g>

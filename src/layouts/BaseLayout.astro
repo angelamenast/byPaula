@@ -1,0 +1,42 @@
+---
+import '@fontsource/bodoni-moda/latin-400.css';
+import '@fontsource/bodoni-moda/latin-400-italic.css';
+import '@fontsource/bodoni-moda/latin-500.css';
+import '@fontsource/bodoni-moda/latin-600.css';
+import '@fontsource/bodoni-moda/latin-500-italic.css';
+import '@fontsource-variable/dm-sans';
+import '@styles/global.css';
+import { site } from '@data/site';
+interface Props { title?: string; description?: string }
+const { title = `${site.name} · ${site.kicker}`, description = `${site.tagline} Cajas y regalos de alfajores en ${site.city}.` } = Astro.props;
+---
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#c8dcea" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('reduced');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#catalogo">Saltar al catálogo</a>
+    <slot />
+    <script>
+      import { initMotion } from '@scripts/motion';
+      initMotion();
+    </script>
+  </body>
+</html>
+<style>
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 200; padding: .6rem 1rem; background: var(--c-wine); color: var(--c-butter); border-radius: var(--r-pill); }
+  .skip:focus { top: 1rem; }
+</style>

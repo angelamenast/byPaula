@@ -1,0 +1,18 @@
+---
+/** Átomo: etiqueta pequeña tipo sticker. */
+interface Props { tone?: 'wine' | 'butter' | 'blush'; tilt?: number; class?: string }
+const { tone = 'wine', tilt = 0, class: cls = '' } = Astro.props;
+---
+<span class:list={['badge', `badge--${tone}`, cls]} style={`--tilt:${tilt}deg`}><slot /></span>
+<style>
+  .badge {
+    display: inline-block;
+    padding: .3rem .75rem;
+    border-radius: var(--r-pill);
+    font-size: .7rem; font-weight: 700; letter-spacing: .02em; text-transform: lowercase; line-height: 1.2;
+    transform: rotate(var(--tilt));
+    background: var(--c-wine); color: var(--c-butter);
+  }
+  .badge--butter { background: var(--c-butter); color: var(--c-wine); }
+  .badge--blush { background: var(--c-blush); color: var(--c-wine); }
+</style>

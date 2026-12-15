@@ -1,0 +1,33 @@
+---
+/** Molécula: tarjeta de fundadora (sin foto por ahora: lunita ilustrada). */
+interface Props { role: string; title: string; tone: 'sky' | 'butter'; tilt?: number; photo?: string }
+const { role, title, tone, tilt = 0, photo } = Astro.props;
+---
+<figure class:list={['mc', `mc--${tone}`]} style={`--tilt:${tilt}deg`} data-reveal>
+  <div class="mc__pic">
+    {photo ? <img src={photo} alt={title} loading="lazy" /> : (
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="44" fill="var(--c-wine)" />
+        <circle cx="78" cy="48" r="40" fill={tone === 'sky' ? 'var(--c-sky)' : 'var(--c-butter)'} />
+      </svg>
+    )}
+  </div>
+  <figcaption>
+    <span class="mc__role">{role}</span>
+    <span class="mc__title">{title}</span>
+    <span class="mc__text"><slot /></span>
+  </figcaption>
+</figure>
+<style>
+  .mc { margin: 0; padding: var(--s-6); border-radius: var(--r-lg); border: 1px solid var(--line); background: var(--c-cream); transform: rotate(var(--tilt)); transition: transform .5s var(--ease-bounce); box-shadow: var(--shadow-pop); }
+  .mc:hover { transform: rotate(0) translateY(-6px); }
+  .mc__pic { aspect-ratio: 1; border-radius: var(--r-md); display: grid; place-items: center; margin-bottom: var(--s-4); overflow: hidden; }
+  .mc--sky .mc__pic { background: var(--c-butter); }
+  .mc--butter .mc__pic { background: var(--c-sky); }
+  .mc__pic svg { width: 62%; }
+  .mc__pic img { width: 100%; height: 100%; object-fit: cover; }
+  figcaption { display: grid; gap: var(--s-1); }
+  .mc__role { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .02em; text-transform: lowercase; color: var(--c-dulce); }
+  .mc__title { font-family: var(--f-display); font-weight: 400; font-size: var(--fs-xl); color: var(--c-wine); line-height: 1; }
+  .mc__text { font-size: var(--fs-sm); }
+</style>
