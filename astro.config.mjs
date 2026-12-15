@@ -1,9 +1,18 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// Cambia `site` por tu dominio real cuando lo tengas (ej. Cloudflare Pages).
+/**
+ * GitHub Pages publica en https://<usuario>.github.io/<repo>/
+ * El workflow (.github/workflows/deploy.yml) pasa SITE_URL y BASE_PATH
+ * automáticamente, así que no hay que escribir el nombre del repo aquí.
+ * En local (npm run dev) se usa la raíz "/".
+ */
+const site = process.env.SITE_URL || 'http://localhost:4321';
+const base = process.env.BASE_PATH || '/';
+
 export default defineConfig({
-  site: 'https://mimo-bakery.pages.dev',
+  site,
+  base,
   build: { inlineStylesheets: 'auto' },
   vite: { build: { chunkSizeWarningLimit: 900 } },
 });

@@ -1,4 +1,5 @@
 ---
+import { asset } from '@data/site';
 /**
  * Organismo: detalle expandido de una caja (<dialog> nativo).
  * Se llena desde JSON; las ilustraciones grandes vienen de <template>.
@@ -14,7 +15,7 @@ import { products } from '@data/products';
 <script type="application/json" id="products-data" set:html={JSON.stringify(products)} />
 {products.map((p, i) => (
   <template id={`art-${p.id}`}>
-    {p.photo ? <img src={p.photo} alt={p.name} /> : <BoxArt units={p.units} tone={p.tone} seed={i} title={p.name} />}
+    {p.photo ? <img src={asset(p.photo)} alt={p.name} /> : <BoxArt units={p.units} tone={p.tone} seed={i} title={p.name} />}
   </template>
 ))}
 

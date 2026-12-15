@@ -26,5 +26,9 @@ export const nav = [
   { href: '#contacto', label: 'Contacto' },
 ] as const;
 
+/** Ruta a un archivo de /public respetando la base (necesario en GitHub Pages). */
+export const asset = (path: string) =>
+  `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
+
 export const waLink = (text: string) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;

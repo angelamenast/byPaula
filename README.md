@@ -59,9 +59,13 @@ src/
 
 Estilo: soft / clean (tonos lechosos, bordes finos, sombras difusas, títulos en minúscula). Tipografías: Bodoni Moda ligera (títulos y números, cursiva solo como acento) y DM Sans (texto y logo).
 
-## Publicar en Cloudflare Pages
+## Publicar en GitHub Pages
 
-Build command `npm run build`, output `dist`. Cambia `site` en `astro.config.mjs` por la URL final.
+1. Sube el proyecto a la rama `main` del repo.
+2. En GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Cada `git push` a `main` ejecuta `.github/workflows/deploy.yml` y publica en `https://angelamenast.github.io/byPaula/`. El avance se ve en la pestaña **Actions**.
+
+El nombre del repo se toma solo, no hay que configurarlo. Si agregas imágenes en `public/`, usa `asset('fotos/x.webp')` (de `src/data/site.ts`) en vez de `/fotos/x.webp`, para que funcionen dentro de la subcarpeta del repo.
 
 ## Accesibilidad y rendimiento
 

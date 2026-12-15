@@ -1,4 +1,5 @@
 ---
+import { asset } from '@data/site';
 /** Molécula: tarjeta de caja. Al hacer clic se expande (ver ProductDialog). */
 import BoxArt from '@atoms/BoxArt.astro';
 import Badge from '@atoms/Badge.astro';
@@ -13,7 +14,7 @@ const { product: p, index } = Astro.props;
       {p.badge && <Badge class="pcard__badge" tone={p.tone === 'wine' ? 'butter' : 'wine'} tilt={0}>{p.badge}</Badge>}
       <span class="pcard__units">x{p.units}{p.quote ? '+' : ''}</span>
       <span class="pcard__art" data-art={p.id}>
-        {p.photo ? <img src={p.photo} alt={p.name} loading="lazy" /> : <BoxArt units={p.units} tone={p.tone} seed={index} title={p.name} />}
+        {p.photo ? <img src={asset(p.photo)} alt={p.name} loading="lazy" /> : <BoxArt units={p.units} tone={p.tone} seed={index} title={p.name} />}
       </span>
       <span class="pcard__body">
         <span class="pcard__name">{p.name}</span>
